@@ -77,6 +77,10 @@
       "type": "integer",
       "minimum": 2,
       "maximum": 60
+    },
+    "starterDocuments": {
+      "description": "Starter documents: Each character gets every document above once, free, at its next login. Characters made before this was turned on get them too.",
+      "type": "boolean"
     }
   },
   "required": [
