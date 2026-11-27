@@ -44,6 +44,8 @@ export interface Settings {
   accounts: string[];
   /** Seconds a shown document stays on screen. */
   cardSeconds: number;
+  /** Every character gets each document once, free, on its first login with this on. */
+  starterDocuments: boolean;
 }
 
 /** One city hall record (`panel.records` / `world.records`). */
@@ -82,6 +84,7 @@ export function readSettings(raw: unknown): Settings {
     ),
     accounts: accounts.length ? accounts : ["cash", "bank"],
     cardSeconds: int(s.cardSeconds, 8, 2, 60),
+    starterDocuments: bool(s.starterDocuments, false),
   };
 }
 

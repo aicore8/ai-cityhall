@@ -48,6 +48,7 @@ export const settingsFile: FileSpec = {
       pattern: "^[a-z0-9_]{2,32}$",
     },
     cardSeconds: { type: "number", min: 2, max: 60, integer: true },
+    starterDocuments: { type: "bool", optional: true },
   },
   defaults: { cardSeconds: 8 },
 };
@@ -136,6 +137,12 @@ export const settingsTab: TabSpec = {
           min: 2,
           max: 60,
           unit: "s",
+        },
+        {
+          widget: "switch",
+          path: "starterDocuments",
+          label: "ADMIN_F_STARTER",
+          hint: "ADMIN_H_STARTER",
         },
       ],
     },

@@ -11,6 +11,10 @@ City hall counters: the job center (public jobs at a start grade, through ai-cor
 - Showing: the server sends the card (`EVENTS.showCard`) to `playersNear(source, 3)` and the showing animation (qbx_idcard's `paper_1_rcm_alt1-9` with a local `prop_franklin_dl`, 3.5 s; only the holder sees the prop, entity lockdown) to the holder. The card is a NUI overlay without focus on the left (notifications are top right, menus right, progress bottom), staying `cardSeconds` (panel, default 8) on the client clock; a new card replaces the one shown. The photo is a lib `pedHeadshot` of the holder's ped made on each viewer's client, only when the card's citizen id is the holder's own (a borrowed card shows no photo); the headshot is released when the card goes. Qbox's base64 mugshot stored in metadata is not ported (no MugShotBase64 dependency, no image in item metadata).
 - Each city hall's blip look is a panel `blip` widget on the hall record (`blipStyle`).
 
+- Starter documents (panel switch `starterDocuments`, default off): at a character's login (lib `onCharacter`, 5 s later so the inventory has loaded, same character still in) every panel document is given free with the holder on it, then the character metadata `cityhall_starter` is set; a full inventory gives nothing and leaves the mark off for the next login. Characters from before the switch get them once too.
+- `AddCityJob(job, grade?)` (server export): a script offers an ai-core job at every job center until it stops; the panel's list comes first.
+- qb-cityhall server events `qb-cityhall:server:ApplyJob(job)` and `requestId(item)` run the same take-job / buy paths at the hall the player stands at. Ideas from kora_cityhall (GPL-3.0).
+
 ## Contracts
 
 - Callbacks and events: `resource/common/hall.ts`; NUI messages `resource/common/nui.ts`. Items `id_card`, `driver_license` (defaults in ai-inventory's item list).

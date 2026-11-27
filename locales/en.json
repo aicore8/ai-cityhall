@@ -56,5 +56,7 @@
   "ADMIN_H_ACCOUNTS": "Money accounts tried in order.",
   "ADMIN_P_ACCOUNTS": "cash",
   "ADMIN_F_CARD_SECONDS": "Shown document stays",
-  "ADMIN_H_CARD_SECONDS": "Seconds a document stays on the screens of the players it was shown to (everyone within 3 m and the holder)."
+  "ADMIN_H_CARD_SECONDS": "Seconds a document stays on the screens of the players it was shown to (everyone within 3 m and the holder).",
+  "ADMIN_F_STARTER": "Starter documents",
+  "ADMIN_H_STARTER": "Each character gets every document above once, free, at its next login. Characters made before this was turned on get them too."
 }
