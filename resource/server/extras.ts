@@ -23,24 +23,35 @@ const core = resourceExport("ai-core");
 
 /** Character metadata key set once a character got its starter documents. */
 const STARTER_META = "cityhall_starter";
+/** Characters waiting out the 5 s: a quick unload / load of the same character runs `loaded` twice. */
+const giving = new Set<number>();
 
 // A new character (or one from before the switch was turned on) gets every panel document once, free. The
 // inventory loads with the character, so wait a moment; a full inventory leaves the mark off for the next login.
 onCharacter({
   loaded: async (source, character) => {
     if (!content.settings.starterDocuments) return;
-    if (core.GetMeta(source, STARTER_META) === true) return;
-    await sleep(5000);
-    if (online.character(source)?.id !== character.id) return;
-    const metadata = holderMetadata(character);
-    const docs = content.settings.documents;
-    if (
-      !docs.length ||
-      !docs.every((d) => inventory.canCarryItem(source, d.item, 1, metadata))
-    )
+    if (core.GetMeta(source, STARTER_META) === true || giving.has(character.id))
       return;
-    for (const d of docs) inventory.addItem(source, d.item, 1, metadata);
-    core.SetMeta(source, STARTER_META, true);
+    giving.add(character.id);
+    try {
+      // Spread over 5-8 s: a start with the switch on replays `loaded` for everyone online.
+      await sleep(5000 + Math.random() * 3000);
+      if (online.character(source)?.id !== character.id) return;
+      if (core.GetMeta(source, STARTER_META) === true) return;
+      const metadata = holderMetadata(character);
+      const docs = content.settings.documents;
+      if (
+        !docs.length ||
+        !docs.every((d) => inventory.canCarryItem(source, d.item, 1, metadata))
+      )
+        return;
+      // The mark goes first: nothing can give them a second time.
+      core.SetMeta(source, STARTER_META, true);
+      for (const d of docs) inventory.addItem(source, d.item, 1, metadata);
+    } finally {
+      giving.delete(character.id);
+    }
     aiLog("cityhall", "starter documents given", { source });
   },
 });
