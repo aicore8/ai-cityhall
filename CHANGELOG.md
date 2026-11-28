@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.2.0](https://github.com/aicore8/ai-cityhall/compare/v0.1.7...v0.2.0) (2026-11-28)
+
+
+### New Features
+
+* starter documents, AddCityJob export and qb-cityhall server events ([9814914](https://github.com/aicore8/ai-cityhall/commit/98149140085bec5b6a4faa888e8217e0485b478b))
+
+
+### Bug Fixes
+
+* starter documents once per character even across a quick reload; mark set before giving, start spread over 5-8 s ([9c0e7b3](https://github.com/aicore8/ai-cityhall/commit/9c0e7b328fb25afac67d0f0e28ad381a45506cc3))
+
+
+### Documentation
+
+* starter documents order and wait ([1eb203f](https://github.com/aicore8/ai-cityhall/commit/1eb203fb2fdd77cdf40f6fe8d96b0b8596ed09c4))
+
+
+### Miscellaneous Chores
+
+* generated settings schema and defaults for the new fields ([f525284](https://github.com/aicore8/ai-cityhall/commit/f525284e3e5d1493ac83ba12b8be356ab4f24938))
+
 ## [0.1.7](https://github.com/aicore8/ai-cityhall/compare/v0.1.6...v0.1.7) (2026-11-18)
 
 
