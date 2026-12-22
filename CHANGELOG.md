@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/aicore8/ai-cityhall/compare/v0.2.0...v0.2.1) (2026-12-22)
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([427229c](https://github.com/aicore8/ai-cityhall/commit/427229cb6cb36bd28464dc8b9bedc61b50e80fc2))
+
 ## [0.2.0](https://github.com/aicore8/ai-cityhall/compare/v0.1.7...v0.2.0) (2026-11-28)
 
 
